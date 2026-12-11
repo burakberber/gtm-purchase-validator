@@ -26,3 +26,17 @@ for (const [description, changes, expected] of [
   test(description, () => assert.equal(validate({ ...sample, ecommerce: { ...sample.ecommerce, ...changes } }), expected))
 }
 test('missing ecommerce', () => assert.equal(validate({event: 'purchase'}), 'ecommerce must be an object'))
+
+test('takes the currency from each order independently of the item language', () => {
+  for (const [currency, item_name, value] of [
+    ['JPY', '抹茶', 1500], ['USD', 'Thé vert', 5.99], ['EUR', 'شاي', 4.95],
+    ['KWD', 'Çay', 1.275], ['INR', 'चाय', 85]
+  ]) {
+    const ecommerce = { ...sample.ecommerce, currency, value, items: [{ item_name, price: value }] }
+    assert.equal(validate({ event: 'purchase', ecommerce }), 'pass')
+  }
+})
+test('rejects an unassigned three-letter code', () => {
+  assert.equal(validate({ ...sample, ecommerce: { ...sample.ecommerce, currency: 'ZZZ' } }),
+    'currency is not a current ISO 4217 code')
+})

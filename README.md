@@ -26,9 +26,17 @@ The sample prints `pass`. Change its numeric value to the quoted string `"1.234,
 
 Manual import works from this repository. The template has no Community Template Gallery listing. [Google's template guide](https://developers.google.com/tag-platform/tag-manager/templates)
 
+## International checkouts
+
+Set `ecommerce.currency` from the order's payment currency on every purchase. The same GTM variable works when a shopper switches currencies or checks out in a different language. For example, a French-language checkout can submit `USD`, and a Japanese-language checkout can submit `EUR`. The sample uses `TRY` for one fictional order.
+
+The template includes 178 distinct codes from the [SIX ISO 4217 Current Currency & Funds list](https://www.six-group.com/en/products-services/financial-information/market-reference-data/data-standards.html), published 2026-09-17. Membership is checked offline. Future ISO changes require a template update. List membership alone does not establish that a code is suitable for commerce or supported in GA4 reporting.
+
+Send `value` and item prices as numbers across all interface languages. Currency symbols, translated currency names, and formatted price strings belong in the storefront. Product names and transaction identifiers may contain Unicode text. Diagnostic messages are in English.
+
 ## What a pass covers
 
-This is a checkout QA contract for purchases that report revenue. It requires a nonblank string transaction ID, a finite numeric value (including zero), a three-letter uppercase currency field, and at least one item. Every item must have a nonblank string ID or name. When present, price and quantity must be finite numbers.
+This is a checkout QA contract for purchases that report revenue. It requires a nonblank string transaction ID, a finite numeric value (including zero), a current uppercase ISO 4217 currency or fund code, and at least one item. Every item must have a nonblank string ID or name. When present, price and quantity must be finite numbers.
 
 | Input | Result |
 | --- | --- |
@@ -37,7 +45,7 @@ This is a checkout QA contract for purchases that report revenue. It requires a 
 | Empty transaction ID | `transaction_id must be a non-empty string` |
 | Second item has a quoted price | `items[1].price must be a finite number` |
 
-Currency validation checks spelling format only. Duplicate orders, valid ISO currency membership, item totals, consent settings, and receipt by Google Analytics require separate checks. Preview shows the data layer object available to the variable at that event. Check the actual GA4 tag mappings separately. [GA4 purchase event reference](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#purchase)
+Duplicate orders, item totals, consent settings, and receipt by Google Analytics require separate checks. Preview shows the data layer object available to the variable at that event. Check the actual GA4 tag mappings separately. [GA4 purchase event reference](https://developers.google.com/analytics/devguides/collection/ga4/reference/events#purchase)
 
 ## Contribute a case
 
