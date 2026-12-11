@@ -1,0 +1,9 @@
+{
+  "event": "purchase",
+  "ecommerce": {
+    "transaction_id": "TEST-1001",
+    "currency": "TRY",
+    "value": 1234.56,
+    "items": [{"item_id": "SKU-01", "price": 1234.56, "quantity": 1}]
+  }
+}
